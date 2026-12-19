@@ -121,7 +121,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       formAnswers.innerHTML = "";
 
       switch (true) {
-        // Питання з варіантами відповідей
         case numberQuestion >= 0 && numberQuestion <= questions.length - 1:
           questionTitle.textContent = `${questions[indexQuestion].question}`;
           renderAnswers(indexQuestion);
@@ -130,13 +129,11 @@ document.addEventListener("DOMContentLoaded",()=>{
           prevButton.classList.remove('d-none');
           sendButton.classList.add('d-none');
 
-          // На першому питанні немає кнопки "назад"
           if (numberQuestion === 0) {
             prevButton.classList.add('d-none');
           }
           break;
 
-        // Останній крок: введення номера телефону
         case numberQuestion === questions.length:
           questionTitle.textContent = '';
           nextButton.classList.add('d-none');
@@ -151,7 +148,6 @@ document.addEventListener("DOMContentLoaded",()=>{
           `;
           break;
 
-        // Фінальне повідомлення
         case numberQuestion === questions.length + 1:
           formAnswers.innerHTML = 'Дякую за вибір! Наш менеджер Вам зателефонує!';
           setTimeout(() => {
@@ -166,7 +162,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       const obj = {};
 
       const inputs = [...formAnswers.elements].filter((input)=>input.checked || input.id==="NumberPhon");
-      //console.log(inputs);
       inputs.forEach((input, index)=>{
         if(numberQuestion >= 0 && numberQuestion <= questions.length-1){
           obj[`${index}_${questions[numberQuestion].question}`]=input.value;
